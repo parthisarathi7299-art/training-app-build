@@ -1,0 +1,13 @@
+name: workflow
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "event=${{ github.event_name }} commit=${{ github.sha }}"
