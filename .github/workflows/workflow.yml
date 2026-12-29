@@ -7,7 +7,20 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "event=${{ github.event_name }} commit=${{ github.sha }}"
+      - uses: actions/checkout@v6
+      - run: bash build.sh
+  deploy-info:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "commit=$GITHUB_SHA" > deployment-info.txt
+          echo "image=parthiban-app:${GITHUB_SHA::7}" >> deployment-info.txt
+          echo "run=$GITHUB_RUN_ID" >> deployment-info.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: deployment-info
+          path: deployment-info.txt
