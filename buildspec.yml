@@ -3,7 +3,7 @@ version: 0.2
 
 env:
   variables:
-    REPO_NAME: parthiban-ecr-repository
+    REPO_NAME:  parthiban-app
     CONTAINER_NAME: parthiban-app
 
 phases:
